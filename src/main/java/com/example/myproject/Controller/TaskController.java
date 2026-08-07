@@ -18,6 +18,10 @@ public class TaskController {
     TaskController(TaskService taskService){
         this.taskService = taskService;
     }
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello";
+    }
     @PostMapping
     public Task addTask(@PathVariable Long workflowId,
                         @RequestBody Task task) {

@@ -22,6 +22,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        System.out.println("SEcurity Config Loaded");
         http
                 // Disable CSRF (not needed for REST APIs)
                 .csrf(csrf -> csrf.disable())
