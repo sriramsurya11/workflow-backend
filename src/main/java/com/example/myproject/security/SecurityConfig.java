@@ -1,5 +1,5 @@
 package com.example.myproject.security;
-
+import org.springframework.security.config.Customizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -26,6 +26,7 @@ public class SecurityConfig {
         http
                 // Disable CSRF (not needed for REST APIs)
                 .csrf(csrf -> csrf.disable())
+                .cors(Customizer.withDefaults())  
 
                 // Set session to STATELESS (JWT handles auth, no sessions)
                 .sessionManagement(session -> session
