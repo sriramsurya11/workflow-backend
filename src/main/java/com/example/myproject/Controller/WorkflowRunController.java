@@ -16,7 +16,8 @@ import java.util.List;
 
 @CrossOrigin(origins = {
         "http://localhost:3002",
-        "https://workflow-frontend-self.vercel.app"
+        "https://workflow-frontend-self.vercel.app",
+        "https://sriflow-dev.vercel.app"
 })
 @RestController
 @RequestMapping("/api/workflow-runs")

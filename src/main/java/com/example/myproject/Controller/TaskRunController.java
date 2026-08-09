@@ -7,7 +7,7 @@ import com.example.myproject.dto.TaskRunResponseDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins ={ "http://localhost:3002","https://sriflow-dev.vercel.app"})
 @RestController
 @RequestMapping("/api/task-runs")
 public class TaskRunController {

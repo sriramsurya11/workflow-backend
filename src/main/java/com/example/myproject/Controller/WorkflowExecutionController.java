@@ -5,7 +5,7 @@ import com.example.myproject.Service.WorkflowExecutionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3002"," https://workflow-frontend-self.vercel.app","https://sriflow-dev.vercel.app"})
 @RestController
 @RequestMapping("/api/workflows")
 public class WorkflowExecutionController {
