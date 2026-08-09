@@ -7,7 +7,7 @@ import com.example.myproject.Service.WorkflowGraphService;
 import com.example.myproject.dto.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3002", "https://workflow-frontend-self.vercel.app"})
 @RestController
 @RequestMapping("/api/workflows")
 public class WorkflowController

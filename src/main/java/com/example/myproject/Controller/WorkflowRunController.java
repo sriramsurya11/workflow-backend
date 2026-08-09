@@ -1,6 +1,5 @@
 package com.example.myproject.Controller;
 
-
 import com.example.myproject.Model.WorkflowRun;
 import com.example.myproject.Repostiory.TaskRunRepository;
 import com.example.myproject.Repostiory.WorkflowRunRepository;
@@ -10,13 +9,15 @@ import com.example.myproject.dto.WorkflowRunSummaryDTO;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.util.List;
 
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {
+        "http://localhost:3002",
+        "https://workflow-frontend-self.vercel.app"
+})
 @RestController
 @RequestMapping("/api/workflow-runs")
 public class WorkflowRunController {
@@ -94,12 +95,19 @@ public class WorkflowRunController {
 
         String username = authentication.getName();
 
-        // First check that the workflow belongs to logged-in user
-        workflowRunRepo.findByWorkflowIdAndWorkflowOwnerUsername(
-                workflowId,
-                username
-        );
+        // Check whether this workflow belongs to logged-in user
+        boolean ownsWorkflow =
+                workflowRunRepo
+                        .existsByWorkflowIdAndWorkflowOwnerUsername(
+                                workflowId,
+                                username
+                        );
 
+        if (!ownsWorkflow) {
+            throw new RuntimeException("Workflow not found");
+        }
+
+        // Get ALL runs of this workflow
         return workflowRunRepo
                 .findByWorkflowIdOrderByStartedAtDesc(workflowId)
                 .stream()
@@ -120,7 +128,7 @@ public class WorkflowRunController {
     public List<TaskRunResponseDTO> getTaskRuns(
             @PathVariable Long workflowRunId) {
 
-        // Ownership check
+        // Check ownership first
         getOwnedWorkflowRun(workflowRunId);
 
         return taskRunRepo
@@ -145,7 +153,7 @@ public class WorkflowRunController {
     public List<TaskRunResponseDTO> getWaitingManualTasks(
             @PathVariable Long workflowRunId) {
 
-        // WorkflowExecutionService already checks ownership
+        // WorkflowExecutionService checks ownership
         return executionService
                 .getWaitingManualTasks(workflowRunId)
                 .stream()

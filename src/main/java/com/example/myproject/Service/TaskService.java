@@ -125,7 +125,7 @@ public class TaskService {
         getOwnedWorkflow(workflowId);
 
         Task task = taskRepo
-                .findByIdAndWorkflowId(workflowId, taskId)
+                .findByIdAndWorkflowId(taskId, workflowId)
                 .orElseThrow(() -> new RuntimeException("Task not found"));
 
         TaskResponseDTO dto = new TaskResponseDTO();
@@ -195,7 +195,7 @@ public class TaskService {
         getOwnedWorkflow(workflowId);
 
         Task task = taskRepo
-                .findByIdAndWorkflowId(workflowId, taskId)
+                .findByIdAndWorkflowId( taskId,workflowId)
                 .orElseThrow(() -> new RuntimeException("Task not found"));
 
         if (dto.getName() != null) {

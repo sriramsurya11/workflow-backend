@@ -146,7 +146,7 @@ public class WorkflowExecutionService {
              * to this workflow.
              */
             Task task = taskRepo
-                    .findByIdAndWorkflowId(workflowId, taskId)
+                    .findByIdAndWorkflowId(taskId,workflowId)
                     .orElseThrow(() ->
                             new RuntimeException("Task not found")
                     );
