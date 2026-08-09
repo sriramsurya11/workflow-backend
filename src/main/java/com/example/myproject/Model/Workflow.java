@@ -30,7 +30,9 @@ public class Workflow {
 
     private LocalDate createdAt;
     private LocalDate updatedAt;
-
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User owner;
     @OneToMany(mappedBy = "workflow", cascade = CascadeType.ALL)
     @JsonBackReference
     private List<Task> tasks;

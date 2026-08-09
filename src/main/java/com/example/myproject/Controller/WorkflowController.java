@@ -3,7 +3,7 @@ package com.example.myproject.Controller;
 import com.example.myproject.Model.Workflow;
 import com.example.myproject.Service.WorkflowService;
 import com.example.myproject.Service.WorkflowGraphService;
-import com.example.myproject.Service.WorkflowExecutionService;
+
 import com.example.myproject.dto.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -14,11 +14,10 @@ public class WorkflowController
 {
     private final WorkflowService workflowService;
     private final WorkflowGraphService workflowGraphService;
-    private final WorkflowExecutionService workflowExecutionService;
-    public WorkflowController(WorkflowService workflowService,WorkflowGraphService workflowGraphService,WorkflowExecutionService workflowExecutionService) {
+    public WorkflowController(WorkflowService workflowService,WorkflowGraphService workflowGraphService) {
         this.workflowService = workflowService;
         this.workflowGraphService=workflowGraphService;
-        this.workflowExecutionService=workflowExecutionService;
+       
     }
     @PostMapping
     public Workflow createWorkflow(@RequestBody Workflow workflow) {

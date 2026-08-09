@@ -3,7 +3,7 @@ package com.example.myproject.Repostiory;
 import com.example.myproject.Model.TaskRun;
 import com.example.myproject.Model.TaskRun.TaskRunStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+
 
 import java.util.List;
 import java.util.Optional;
@@ -11,7 +11,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-@Repository
+
 public interface TaskRunRepository extends JpaRepository<TaskRun, Long> {
 
     //  Find a specific TaskRun for a workflow execution
